@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+.secret
+.admin_path
+
+# Local database and uploaded customer/store data
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+uploads/
+
+# Python tooling
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Operating system
+.DS_Store

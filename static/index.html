@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NØVA – Walk Lighter. Move Further.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/static/theme-init.js?v=1"></script>
+<link rel="stylesheet" href="/static/theme.css?v=10">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<header><div class="wrap">
+ <div class="logo"><a href="/">NØVA</a></div>
+ <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+ <nav id="main-nav" aria-label="Main navigation"><a href="/#shop">Shop ⌄</a><details class="category-nav"><summary>Categories ⌄</summary><div class="category-menu"><a href="/#shop">All</a><a href="/?cat=men#shop">Men</a><a href="/?cat=women#shop">Women</a><a href="/?cat=kids#shop">Kids</a></div></details><a href="/about">About</a><a href="/support">Support</a></nav>
+ <div class="icons">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  <a href="/account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+  <a class="cart" href="/account#cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="count">0</b></a>
+ </div>
+</div></header>
+
+<main class="wrap">
+ <section class="hero" id="about">
+  <div>
+   <div class="tag"><i></i>New Season Drop</div>
+   <h1>Walk Lighter.<br>Move Further.</h1>
+   <p class="lead">Minimal design, all-day comfort and an easy way to find your perfect pair.</p>
+   <div class="cta">
+    <button class="btn" id="shopbtn">Shop the Collection →</button>
+    <button class="play"><span>▶</span>Watch Video</button>
+   </div>
+  </div>
+  <div class="stage">
+   <div class="ring"></div><div class="heroart" id="heroart" aria-hidden="true"></div>
+   <div class="counter">01<small>04</small></div>
+  </div>
+ </section>
+
+ <section class="perks" id="support">
+  <div class="perk"><svg viewBox="0 0 32 32"><path d="M2 8h18v14H2zM20 13h6l4 4v5h-10"/><circle cx="8" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><b>Free Shipping</b><span>On orders over $50</span></div></div>
+  <div class="perk"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7L16 3Z"/><path d="m11 16 4 4 7-8"/></svg><div><b>Secure Payments</b><span>100% secure checkout</span></div></div>
+  <div class="perk"><svg viewBox="0 0 32 32"><path d="M6 14a10 10 0 0 1 18-4l2 2M26 18a10 10 0 0 1-18 4l-2-2"/><path d="M26 6v6h-6M6 26v-6h6"/></svg><div><b>Easy Returns</b><span>30 days return policy</span></div></div>
+  <a class="perk support-link" href="/support"><svg viewBox="0 0 32 32"><path d="M5 18v-3a11 11 0 0 1 22 0v3"/><rect x="4" y="17" width="5" height="8" rx="2"/><rect x="23" y="17" width="5" height="8" rx="2"/></svg><div><b>24/7 Support</b><span>We're here to help</span></div></a>
+ </section>
+
+ <section class="shop" id="shop">
+  <div>
+   <div class="small">— OUR PRODUCTS</div>
+   <h2>Explore Our Latest Collection</h2>
+   <p class="sub">Made for every step.</p>
+   <button class="ghost" id="view-all-btn">View All Products →</button>
+  </div>
+  <div><div class="filters" id="filters"></div><div class="grid" id="grid"></div></div>
+ </section>
+
+ <section class="lower">
+  <div class="together"><h2>Better Together</h2><p>Complete the look and save more.</p></div>
+  <div class="news"><div><b>Join Our Newsletter</b><span>Get the latest updates and exclusive offers.</span></div><button aria-label="Subscribe">→</button></div>
+ </section>
+</main>
+
+<script src="/static/common.js?v=5"></script>
+<script src="/static/store.js?v=4" defer></script>
+</body>
+</html>
