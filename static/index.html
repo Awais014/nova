@@ -6,7 +6,7 @@
 <title>NØVA – Walk Lighter. Move Further.</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/static/theme-init.js?v=1"></script>
-<link rel="stylesheet" href="/static/theme.css?v=10">
+<link rel="stylesheet" href="/static/theme.css?v=12">
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
@@ -25,7 +25,7 @@
  <section class="hero" id="about">
   <div>
    <div class="tag"><i></i>New Season Drop</div>
-   <h1>Walk Lighter.<br>Move Further.</h1>
+   <h1>Walk Lighter.<br><em>Move Further.</em></h1>
    <p class="lead">Minimal design, all-day comfort and an easy way to find your perfect pair.</p>
    <div class="cta">
     <button class="btn" id="shopbtn">Shop the Collection →</button>
@@ -33,7 +33,10 @@
    </div>
   </div>
   <div class="stage">
-   <div class="ring"></div><div class="heroart" id="heroart" aria-hidden="true"></div>
+   <div class="scene" aria-hidden="true">
+    <div class="portal"></div><div class="platform"></div>
+    <div class="heroart" id="heroart"><img src="/static/studio-runner.webp" alt="" fetchpriority="high"></div>
+   </div>
    <div class="counter">01<small>04</small></div>
   </div>
  </section>
@@ -62,6 +65,7 @@
 </main>
 
 <script src="/static/common.js?v=5"></script>
-<script src="/static/store.js?v=4" defer></script>
+<script src="/static/store.js?v=5" defer></script>
+<script src="/static/studio.js" defer></script>
 </body>
 </html>

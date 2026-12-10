@@ -103,5 +103,5 @@ setCount(); renderFilters();
 api('/api/products').then(list => {
   all = list; renderGrid();
   const f = all.find(p => p.total_stock > 0) || all[0];
-  $('#heroart').replaceChildren(f ? pickArt(f, (uniqColors(f)[0] || [])[0]) : shoe('#4aa8ff'));
+  if (f?.images.length) $('#heroart').replaceChildren(pickArt(f, (uniqColors(f)[0] || [])[0]));
 }).catch(() => grid.replaceChildren(h('p', { class: 'empty' }, 'Products are unavailable right now.')));
