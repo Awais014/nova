@@ -1,0 +1,45 @@
+/* Account, support and about pages share the storefront type and surfaces. */
+:root {
+  --bg: #f5f5f4;
+  --glass: #fff;
+  --ink: #141414;
+  --line: #dededd;
+  --mute: #636365;
+  --edge: none;
+}
+:root[data-theme="dark"] {
+  --bg: #151516;
+  --ink: #fafafa;
+  --glass: #242425;
+  --mute: #b7b7b8;
+  --line: #404041;
+}
+body { background: var(--bg); }
+body, button, input, select, textarea, .btn, .ghost, .tab, .account-link, .menu-toggle { font-family: 'DM Sans', sans-serif; }
+header { background: var(--glass); }
+header .wrap { height: 76px; }
+.logo { font: italic 1000 37px/.95 'DM Sans', sans-serif; letter-spacing: -.085em; transform: skew(-8deg); }
+header .icons { gap: 16px; }
+header .icons a { font-size: 15px; color: inherit; font-weight: 600; text-decoration: none; }
+#who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 24vw; }
+.icons .theme-toggle { display: flex; width: 36px; height: 36px; padding: 0; box-shadow: none; }
+.theme-toggle-option[aria-pressed="true"] { display: none; }
+.editorial h1 { font: italic 800 clamp(44px,6vw,90px)/.92 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: -.03em; }
+.editorial .stat b { font-size: 21px; margin-bottom: 8px; }
+.editorial .stat span, .muted { line-height: 1.5; font-size: 14px; }
+.editorial .stat, .editorial .lead { overflow-wrap: anywhere; }
+:root .panel, :root .stat { box-shadow: none; }
+:root .btn, :root[data-theme="dark"] .btn { background: var(--ink); color: var(--bg); box-shadow: none; border: 0; }
+:root .account-link { background: var(--bg); border-color: var(--line); box-shadow: none; }
+.narrow { padding: clamp(22px, 3vw, 40px); max-width: 480px; }
+.narrow form { margin-top: 22px; }
+@media(max-width:520px) {
+  header .wrap { height: 64px; }
+  .logo { font-size: 30px; }
+  header .icons { gap: 8px; }
+  .page.wrap { padding-inline: 14px; }
+  .narrow { margin: 0; }
+  .panel { padding: 18px; }
+  .tabs .tab { padding: 10px 12px; }
+  .editorial > .panel:first-child::before { opacity: .15; }
+}
