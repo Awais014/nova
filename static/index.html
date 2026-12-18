@@ -8,10 +8,10 @@
   <script src="/static/theme-init.js?v=1"></script>
   <link rel="preload" href="/static/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/fonts.css">
-  <link rel="stylesheet" href="/static/store.css">
+  <link rel="stylesheet" href="/static/store.css?v=2">
   <script defer src="/static/common.js?v=5"></script>
   <script defer src="/static/studio.js?v=2"></script>
-  <script defer src="/static/store.js?v=6"></script>
+  <script defer src="/static/store.js?v=7"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,6 +24,8 @@
     <symbol id="truck" viewBox="0 0 24 24"><path d="M2 6h13v11H9m-4 0H2v-4m13-5h4l3 5v4h-1m-4 0h-2M1 9h7m-7 3h4"/><circle cx="7" cy="17" r="2"/><circle cx="19" cy="17" r="2"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="filter" viewBox="0 0 24 24"><path d="M3 8h4m4 0h10M3 16h10m4 0h4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m17 7-3 7-7 3 3-7Z"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
   </svg>
   <div class="notice">
     <div class="wrap">
@@ -46,7 +48,9 @@
       <div class="actions">
         <form role="search" id="search-form">
           <button aria-label="Search"><svg><use href="#search"/></svg></button>
-          <input id="query" type="search" aria-label="Search shoes" placeholder="Search sneakers" autocomplete="off">
+          <input id="query" type="search" aria-label="Search shoes" placeholder="Search sneakers" autocomplete="off"
+                 role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
+          <div id="suggestions" role="listbox" aria-label="Matching shoes" hidden></div>
         </form>
         <a href="/account" aria-label="Account"><svg><use href="#user"/></svg></a>
         <button id="saved" aria-label="Saved pairs" aria-pressed="false"><svg><use href="#heart"/></svg></button>
@@ -61,7 +65,10 @@
           <span class="eyebrow">New season drop</span>
           <h1>Walk lighter.<br>Move further<span>.</span></h1>
           <p>Minimal design, all-day comfort and an easy way to find your perfect pair.</p>
-          <a class="primary" id="shopbtn" href="#shop">Shop the collection <svg><use href="#arrow"/></svg></a>
+          <div class="hero-actions">
+            <a class="primary" id="shopbtn" href="#shop">Shop the collection <svg><use href="#arrow"/></svg></a>
+            <button id="find" aria-haspopup="dialog" disabled><svg><use href="#compass"/></svg>Find my pair</button>
+          </div>
         </div>
         <div class="stage">
           <canvas id="track" aria-hidden="true"></canvas>
@@ -97,6 +104,8 @@
         </select>
         <select aria-label="Brand" id="brand"><option value="">All brands</option></select>
         <select aria-label="Style" id="style"><option value="">All styles</option></select>
+        <select aria-label="Color" id="color"><option value="">All colors</option></select>
+        <label>Max price <input id="budget" type="number" min="0" step="0.01" placeholder="Any ($)" inputmode="decimal"></label>
         <label><input type="checkbox" id="stock"> In stock only</label>
       </div>
       <div id="applied"></div>
@@ -117,5 +126,9 @@
   </div></footer>
   <dialog id="product" aria-labelledby="product-name"></dialog>
   <dialog id="drawer" aria-labelledby="bag-title"></dialog>
+  <dialog id="finder" aria-labelledby="finder-title"></dialog>
+  <aside id="compare-bar" aria-label="Selected for comparison" hidden></aside>
+  <dialog id="comparison" aria-labelledby="compare-title"></dialog>
+  <dialog id="viewer" aria-label="Product photos"></dialog>
 </body>
 </html>
